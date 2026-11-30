@@ -23,14 +23,16 @@ def zapytanie(e0, n0, e1, n1):
     p = dict(SERVICE="WCS", VERSION="1.0.0", REQUEST="GetCoverage", FORMAT="image/x-aaigrid",
              COVERAGE=COV, CRS="EPSG:2180", RESPONSE_CRS="EPSG:2180",
              BBOX=f"{e0},{n0},{e1},{n1}", WIDTH=e1 - e0, HEIGHT=n1 - n0)
-    for proba in range(4):
+    for proba in range(3):
+        t = time.time()
         try:
-            r = requests.get(WCS, params=p, timeout=180)
+            r = requests.get(WCS, params=p, timeout=(15, 120))
             if r.status_code == 200 and r.content[:5].lower() == b"ncols":
                 return r.content, r.url, "OK"
             info = f"HTTP {r.status_code}: {r.text[:300]!r}"
         except Exception as ex:  # noqa: BLE001
             info = f"{type(ex).__name__}: {ex}"
+        print(f"  próba {proba + 1}: {info} ({time.time() - t:.0f} s)", flush=True)
         time.sleep(5 * (proba + 1))
     return None, None, info
 
@@ -57,7 +59,22 @@ def czytaj_asc(b):
     return a, x0, y0, cs
 
 
+def diagnoza():
+    for u in (WCS + "?SERVICE=WCS&REQUEST=GetCapabilities&VERSION=1.0.0", "https://www.geoportal.gov.pl/"):
+        t = time.time()
+        try:
+            r = requests.get(u, timeout=(15, 30))
+            print(f"diagnoza {u}: HTTP {r.status_code}, {len(r.content)} B, {time.time() - t:.1f} s", flush=True)
+        except Exception as ex:  # noqa: BLE001
+            print(f"diagnoza {u}: {type(ex).__name__}: {ex} ({time.time() - t:.1f} s)", flush=True)
+    try:
+        print("IP runnera:", requests.get("https://ipinfo.io/json", timeout=10).json().get("country"), flush=True)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def main():
+    diagnoza()
     src = Path(sys.argv[1])
     out = Path(sys.argv[2] if len(sys.argv) > 2 else "nmt")
     out.mkdir(parents=True, exist_ok=True)
@@ -76,6 +93,7 @@ def main():
                 continue
             dane, url, info = zapytanie(*b)
             log.append(f"kafel {b}: {info}")
+            print(log[-1], flush=True)
             if dane is None:
                 bledy += 1
                 continue
