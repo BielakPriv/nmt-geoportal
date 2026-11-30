@@ -1,0 +1,55 @@
+name: Pobierz NMT z Geoportalu
+
+on:
+  push:
+    paths:
+      - "obwiednie/**.geojson"
+  workflow_dispatch:
+    inputs:
+      obwiednia:
+        description: "Plik obwiedni (np. obwiednie/DW721_odcII.geojson); puste = wszystkie bez wyniku"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nmt
+  cancel-in-progress: false
+
+jobs:
+  nmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy shapely requests
+      - name: Wybór obwiedni
+        id: lista
+        run: |
+          if [ -n "${{ github.event.inputs.obwiednia }}" ]; then
+            L="${{ github.event.inputs.obwiednia }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            L=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'obwiednie/*.geojson' || true)
+            [ -z "$L" ] && L=$(ls obwiednie/*.geojson)
+          else
+            L=""; for f in obwiednie/*.geojson; do n=$(basename "$f" .geojson); [ -f "nmt/${n}_NMT1m_EPSG2180.asc.gz" ] || L="$L $f"; done
+          fi
+          echo "pliki=$(echo $L)" >> "$GITHUB_OUTPUT"
+      - name: Pobieranie i przycinanie
+        run: |
+          rc=0
+          for f in ${{ steps.lista.outputs.pliki }}; do python scripts/pobierz_nmt.py "$f" nmt || rc=1; done
+          exit $rc
+      - name: Zapis wyników w repozytorium
+        if: always()
+        run: |
+          git config user.name "nmt-bot"
+          git config user.email "nmt-bot@users.noreply.github.com"
+          git add nmt/
+          git diff --cached --quiet || (git commit -m "NMT: ${{ steps.lista.outputs.pliki }}" && git push)
