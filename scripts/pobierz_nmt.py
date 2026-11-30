@@ -14,7 +14,7 @@ from shapely.geometry import shape
 
 WCS = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModel"
 COV = "DTM_PL-EVRF2007-NH"
-KAFEL = 1000      # m, bok kafla jednego zapytania
+KAFEL = 500       # m, bok kafla jednego zapytania (serwer wolny przy dużych)
 ZAKLADKA = 2      # m
 ND = -9999.0
 
@@ -23,10 +23,10 @@ def zapytanie(e0, n0, e1, n1):
     p = dict(SERVICE="WCS", VERSION="1.0.0", REQUEST="GetCoverage", FORMAT="image/x-aaigrid",
              COVERAGE=COV, CRS="EPSG:2180", RESPONSE_CRS="EPSG:2180",
              BBOX=f"{e0},{n0},{e1},{n1}", WIDTH=e1 - e0, HEIGHT=n1 - n0)
-    for proba in range(3):
+    for proba in range(5):
         t = time.time()
         try:
-            r = requests.get(WCS, params=p, timeout=(15, 120))
+            r = requests.get(WCS, params=p, timeout=(20, 300))
             if r.status_code == 200 and r.content[:5].lower() == b"ncols":
                 return r.content, r.url, "OK"
             info = f"HTTP {r.status_code}: {r.text[:300]!r}"
