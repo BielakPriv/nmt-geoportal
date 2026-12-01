@@ -1,37 +1,97 @@
 [
  {
-  "etykieta": "N-34-139-C-a-3-3 2019 Zdj. lotnicze DFT.7201.007.2019",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73021/73021_914687_N-34-139-C-a-3-3.asc",
+  "etykieta": "N-34-139-C-c-1-1 2019 Zdj. lotnicze DFT.7201.007.2019",
+  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73021/73021_914709_N-34-139-C-c-1-1.asc",
   "wynik": {
-   "n": 0
+   "n": 66145,
+   "mediana": -0.05,
+   "sr_bezwzgl": 0.183,
+   "do_2cm": 15.6,
+   "do_10cm": 51.3
   },
   "naglowek": {
-   "x0": 636933.5,
-   "y0": 470460.5,
+   "x0": 636997.5,
+   "y0": 468144.5,
    "cs": 1.0
   }
  },
  {
-  "etykieta": "N-34-139-C-a-3-3 2025 Skaning laserowy GK-FOTO.6201.5.2025",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83233/83233_1744738_N-34-139-C-a-3-3.asc",
+  "etykieta": "N-34-138-D-d-2-2 2019 Zdj. lotnicze DFT.7201.007.2019",
+  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73021/73021_914820_N-34-138-D-d-2-2.asc",
   "wynik": {
-   "n": 0
+   "n": 46800,
+   "mediana": -0.06,
+   "sr_bezwzgl": 0.102,
+   "do_2cm": 18.4,
+   "do_10cm": 63.1
   },
   "naglowek": {
-   "x0": 636933.5,
-   "y0": 470460.5,
+   "x0": 634856.5,
+   "y0": 468086.5,
    "cs": 1.0
   }
  },
  {
-  "etykieta": "N-34-139-C-a-3-3 2025 Zdj. lotnicze DFT.7201.053.2025",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/84183/84183_1852498_N-34-139-C-a-3-3.asc",
+  "etykieta": "N-34-138-D-d-2-2 2025 Skaning laserowy GK-FOTO.6201.5.2025",
+  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83233/83233_1744673_N-34-138-D-d-2-2.asc",
   "wynik": {
-   "n": 0
+   "n": 46800,
+   "mediana": 0.0,
+   "sr_bezwzgl": 0.046,
+   "do_2cm": 41.1,
+   "do_10cm": 90.6
   },
   "naglowek": {
-   "x0": 637442.5,
-   "y0": 470480.5,
+   "x0": 634856.5,
+   "y0": 468086.5,
+   "cs": 1.0
+  }
+ },
+ {
+  "etykieta": "N-34-139-C-c-1-1 2025 Skaning laserowy GK-FOTO.6201.5.2025",
+  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83233/83233_1744755_N-34-139-C-c-1-1.asc",
+  "wynik": {
+   "n": 66145,
+   "mediana": 0.0,
+   "sr_bezwzgl": 0.048,
+   "do_2cm": 44.1,
+   "do_10cm": 89.3
+  },
+  "naglowek": {
+   "x0": 636997.5,
+   "y0": 468144.5,
+   "cs": 1.0
+  }
+ },
+ {
+  "etykieta": "N-34-138-D-d-2-2 2025 Zdj. lotnicze DFT.7201.053.2025",
+  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/84183/84183_1852485_N-34-138-D-d-2-2.asc",
+  "wynik": {
+   "n": 3182,
+   "mediana": -0.01,
+   "sr_bezwzgl": 0.065,
+   "do_2cm": 24.4,
+   "do_10cm": 78.2
+  },
+  "naglowek": {
+   "x0": 634876.5,
+   "y0": 468087.5,
+   "cs": 1.0
+  }
+ },
+ {
+  "etykieta": "N-34-139-C-c-1-1 2025 Zdj. lotnicze DFT.7201.053.2025",
+  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/84183/84183_1852502_N-34-139-C-c-1-1.asc",
+  "wynik": {
+   "n": 66144,
+   "mediana": 0.02,
+   "sr_bezwzgl": 0.104,
+   "do_2cm": 19.7,
+   "do_10cm": 70.5
+  },
+  "naglowek": {
+   "x0": 637003.5,
+   "y0": 468145.5,
    "cs": 1.0
   }
  }
