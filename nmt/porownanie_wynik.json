@@ -1,16 +1,6 @@
 [
  {
   "etykieta": "N-34-139-C-a-3-3 2019 Zdj. lotnicze DFT.7201.007.2019",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73020/73020_914135_N-34-139-C-a-3-3.zip",
-  "wynik": "nie ASC (b'472773.5 636934.5 108.81\\r\\n472773.5 63693')"
- },
- {
-  "etykieta": "N-34-138-D-b-4-4 2019 Zdj. lotnicze DFT.7201.007.2019",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73020/73020_914267_N-34-138-D-b-4-4.zip",
-  "wynik": "nie ASC (b'472728.5 635133.5 117.11\\r\\n472732.5 63528')"
- },
- {
-  "etykieta": "N-34-139-C-a-3-3 2019 Zdj. lotnicze DFT.7201.007.2019",
   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73021/73021_914687_N-34-139-C-a-3-3.asc",
   "wynik": {
    "n": 0
@@ -18,59 +8,6 @@
   "naglowek": {
    "x0": 636933.5,
    "y0": 470460.5,
-   "cs": 1.0
-  }
- },
- {
-  "etykieta": "N-34-138-D-b-4-4 2019 Zdj. lotnicze DFT.7201.007.2019",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73021/73021_914819_N-34-138-D-b-4-4.asc",
-  "wynik": {
-   "n": 66576,
-   "mediana": -0.06,
-   "sr_bezwzgl": 0.105,
-   "do_2cm": 16.9,
-   "do_10cm": 62.4
-  },
-  "naglowek": {
-   "x0": 634793.5,
-   "y0": 470402.5,
-   "cs": 1.0
-  }
- },
- {
-  "etykieta": "N-34-139-C-a-3-3 2020 Zdj. lotnicze DFT.7201.005.2020",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1044205_N-34-139-C-a-3-3.xyz.zip",
-  "wynik": "zip bez .asc: ['73853_1044205_N-34-139-C-a-3-3.xyz']"
- },
- {
-  "etykieta": "N-34-138-D-b-4-4 2023 Skaning laserowy GI-FOTO.6201.22.2023",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/78047/78047_1404512_N-34-138-D-b-4-4.asc",
-  "wynik": {
-   "n": 66583,
-   "mediana": -0.05,
-   "sr_bezwzgl": 0.101,
-   "do_2cm": 13.9,
-   "do_10cm": 60.0
-  },
-  "naglowek": {
-   "x0": 634794.5,
-   "y0": 470403.5,
-   "cs": 1.0
-  }
- },
- {
-  "etykieta": "N-34-138-D-b-4-4 2025 Skaning laserowy GK-FOTO.6201.5.2025",
-  "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83233/83233_1744672_N-34-138-D-b-4-4.asc",
-  "wynik": {
-   "n": 66576,
-   "mediana": 0.0,
-   "sr_bezwzgl": 0.045,
-   "do_2cm": 40.4,
-   "do_10cm": 90.5
-  },
-  "naglowek": {
-   "x0": 634793.5,
-   "y0": 470402.5,
    "cs": 1.0
   }
  },
