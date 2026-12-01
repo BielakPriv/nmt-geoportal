@@ -26,6 +26,7 @@ for it in L:
         jj, ii = np.mgrid[0:nr:2, 0:nc:2]; X = x0 + (ii + 0.5) * cs; Y = y0 + (nr - jj - 0.5) * cs
         ci = np.floor(X - mx).astype(int); ri = (MR - 1 - np.floor(Y - my)).astype(int)
         ok = (ci >= 0) & (ri >= 0) & (ci < M.shape[1]) & (ri < MR)
+        print('  arkusz', A.shape, 'X', x0, x0 + nc * cs, 'Y', y0, y0 + nr * cs, 'dane', int((~np.isnan(A)).sum()), '| mozaika X', mx, mx + M.shape[1], 'Y', my, my + MR, '| wspólne', int(ok.sum()), 'mozaika nie-NaN', int((~np.isnan(M[ri[ok], ci[ok]])).sum()) if ok.any() else 0, flush=True)
         d = A[jj[ok], ii[ok]] - M[ri[ok], ci[ok]]; d = d[~np.isnan(d)]
         res = dict(n=int(len(d)))
         if len(d): res.update(mediana=round(float(np.median(d)), 3), sr_bezwzgl=round(float(np.mean(np.abs(d))), 3), do_2cm=round(100 * float(np.mean(np.abs(d) < 0.02)), 1), do_10cm=round(100 * float(np.mean(np.abs(d) < 0.10)), 1))
