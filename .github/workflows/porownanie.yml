@@ -1,0 +1,18 @@
+name: Porownanie rocznikow NMT
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy requests
+      - run: python scripts/porownaj_arkusze.py nmt/DW721_odcII_NMT1m_EPSG2180.asc.gz nmt/porownanie_arkusze.json nmt/porownanie_wynik.json
+      - if: always()
+        run: |
+          git config user.name "nmt-bot"; git config user.email "nmt-bot@users.noreply.github.com"
+          git add nmt/porownanie_wynik.json; git diff --cached --quiet || (git commit -m "Porównanie roczników NMT" && git pull --rebase -q && git push)
